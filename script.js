@@ -19,6 +19,10 @@ form.addEventListener("submit", async function (event) {
   const date = document.getElementById("date").value;
   const time = document.getElementById("time").value;
   
+  const submitButton = form.querySelector("button");
+  submitButton.disabled = true;
+  submitButton.textContent = "Saving...";
+
   let error;
   try {
     const result = await supabaseClient.from("bookings").insert({
@@ -29,15 +33,20 @@ form.addEventListener("submit", async function (event) {
         booking_time: time,
     });
     error = result.error;
-    } catch (e) {
+}   catch (e) {
     error = e;
 }
 
 if (error) {
   console.log(error);
   alert("Sorry, we couldn't save your booking. Please try again.");
-  return;
+  submitButton.disabled = false;
+  submitButton.textContent = "Book now";
+return;
 }
+
+submitButton.disabled = false;
+submitButton.textContent = "Book now";
 
 const message = `Hello! I'd like to book a ${service} on ${date} at ${time}. My name is ${name}.`;
 
