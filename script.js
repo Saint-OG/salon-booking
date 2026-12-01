@@ -19,13 +19,19 @@ form.addEventListener("submit", async function (event) {
   const date = document.getElementById("date").value;
   const time = document.getElementById("time").value;
   
-  const { error } = await supabaseClient.from("bookings").insert({
-  name: name,
-  phone: phone,
-  service: service,
-  booking_date: date,
-  booking_time: time,
-});
+  let error;
+  try {
+    const result = await supabaseClient.from("bookings").insert({
+        name: name,
+        phone: phone,
+        service: service,
+        booking_date: date,
+        booking_time: time,
+    });
+    error = result.error;
+    } catch (e) {
+    error = e;
+}
 
 if (error) {
   console.log(error);
