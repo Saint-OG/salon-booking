@@ -66,6 +66,22 @@ async function loadBookings() {
     item.append(confirmBtn, cancelBtn);
   }
 
+  if (booking.status === "confirmed") {
+    const cancelBtn = document.createElement("button");
+    cancelBtn.textContent = "Cancel";
+    cancelBtn.addEventListener("click", () => updateStatus(booking.id, "cancelled"));
+
+    item.append(cancelBtn);
+  }
+
+  if (booking.status === "cancelled") {
+    const confirmBtn = document.createElement("button");
+    confirmBtn.textContent = "Confirm";
+    confirmBtn.addEventListener("click", () => updateStatus(booking.id, "confirmed"));
+
+    item.append(confirmBtn);
+  }
+
   list.append(item);
 
   }
@@ -84,3 +100,8 @@ async function updateStatus(id, newStatus) {
 
   loadBookings();
 }
+
+document.getElementById("logout-button").addEventListener("click", async function () {
+  await supabaseClient.auth.signOut();
+  location.reload();
+});
