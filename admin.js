@@ -51,8 +51,36 @@ async function loadBookings() {
   }
 
   for (const booking of data) {
-    const item = document.createElement("p");
-    item.textContent = `${booking.booking_date} ${booking.booking_time} | ${booking.name} | ${booking.phone} | ${booking.service} | ${booking.status}`;
-    list.append(item);
+  const item = document.createElement("p");
+  item.textContent = `${booking.booking_date} ${booking.booking_time} | ${booking.name} | ${booking.phone} | ${booking.service} | ${booking.status} `;
+
+  if (booking.status === "pending") {
+    const confirmBtn = document.createElement("button");
+    confirmBtn.textContent = "Confirm";
+    confirmBtn.addEventListener("click", () => updateStatus(booking.id, "confirmed"));
+
+    const cancelBtn = document.createElement("button");
+    cancelBtn.textContent = "Cancel";
+    cancelBtn.addEventListener("click", () => updateStatus(booking.id, "cancelled"));
+
+    item.append(confirmBtn, cancelBtn);
   }
+
+  list.append(item);
+
+  }
+}
+
+async function updateStatus(id, newStatus) {
+  const { error } = await supabaseClient
+    .from("bookings")
+    .update({ status: newStatus })
+    .eq("id", id);
+
+  if (error) {
+    alert("Could not update: " + error.message);
+    return;
+  }
+
+  loadBookings();
 }
