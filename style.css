@@ -58,3 +58,34 @@ button {
   font-size: 16px;
   font-weight: bold;
 }
+
+.booking-card {
+  background: white;
+  border: 1px solid #e5ddd0;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.booking-card p {
+  margin: 4px 0;
+}
+
+.status {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 14px;
+  margin: 6px 0;
+}
+
+.status.pending { background: #fff3cd; }
+.status.confirmed { background: #d4edda; }
+.status.cancelled { background: #f8d7da; }
+
+.booking-card button {
+  width: auto;
+  margin-top: 8px;
+  margin-right: 8px;
+  padding: 10px 16px;
+}

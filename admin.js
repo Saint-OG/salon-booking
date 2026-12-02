@@ -51,8 +51,20 @@ async function loadBookings() {
   }
 
   for (const booking of data) {
-  const item = document.createElement("p");
-  item.textContent = `${booking.booking_date} ${booking.booking_time} | ${booking.name} | ${booking.phone} | ${booking.service} | ${booking.status} `;
+  const item = document.createElement("div");
+item.className = "booking-card";
+
+const info = document.createElement("p");
+info.textContent = `${booking.name} (${booking.phone})`;
+
+const details = document.createElement("p");
+details.textContent = `${booking.service} on ${booking.booking_date} at ${booking.booking_time}`;
+
+const status = document.createElement("span");
+status.textContent = booking.status;
+status.className = "status " + booking.status;
+
+item.append(info, details, status);
 
   if (booking.status === "pending") {
     const confirmBtn = document.createElement("button");
