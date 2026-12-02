@@ -22,5 +22,37 @@ loginForm.addEventListener("submit", async function (event) {
     return;
   }
 
-  loginMessage.textContent = "Logged in as " + data.user.email;
+    loginMessage.textContent = "Logged in as " + data.user.email;
+    loginForm.hidden = true;
+    document.getElementById("dashboard").hidden = false;
+    loadBookings();
+    
 });
+
+async function loadBookings() {
+  const list = document.getElementById("bookings-list");
+  list.textContent = "Loading...";
+
+  const { data, error } = await supabaseClient
+    .from("bookings")
+    .select("*")
+    .order("booking_date", { ascending: true });
+
+  if (error) {
+    list.textContent = "Could not load bookings: " + error.message;
+    return;
+  }
+
+  list.textContent = "";
+
+  if (data.length === 0) {
+    list.textContent = "No bookings yet.";
+    return;
+  }
+
+  for (const booking of data) {
+    const item = document.createElement("p");
+    item.textContent = `${booking.booking_date} ${booking.booking_time} | ${booking.name} | ${booking.phone} | ${booking.service} | ${booking.status}`;
+    list.append(item);
+  }
+}
