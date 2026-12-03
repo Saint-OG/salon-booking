@@ -3,6 +3,8 @@ const SUPABASE_KEY = "sb_publishable_222iafmx0OAqgH7aWVHOFw_duT1BIt2";
 
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+
+
 const SALON_NUMBER = "2347038484729"; 
 
 const form = document.getElementById("booking-form");
@@ -18,7 +20,8 @@ form.addEventListener("submit", async function (event) {
   const service = document.getElementById("service").value;
   const date = document.getElementById("date").value;
   const time = document.getElementById("time").value;
-  
+  const staffId = document.getElementById("staff").value;
+    
   const submitButton = form.querySelector("button");
   submitButton.disabled = true;
   submitButton.textContent = "Saving...";
@@ -31,6 +34,7 @@ form.addEventListener("submit", async function (event) {
         service: service,
         booking_date: date,
         booking_time: time,
+        staff_id: staffId,
     });
     error = result.error;
 }   catch (e) {
@@ -66,3 +70,37 @@ button.target = "_blank";
 
 confirmation.append(note, button);
 });
+
+async function loadStaff() {
+  const staffSelect = document.getElementById("staff");
+
+  const { data, error } = await supabaseClient
+    .from("staff")
+    .select("id, name, specialty")
+    .order("name");
+
+  if (error) {
+    staffSelect.innerHTML = "";
+    const option = document.createElement("option");
+    option.value = "";
+    option.textContent = "Could not load barbers";
+    staffSelect.append(option);
+    return;
+  }
+
+  staffSelect.innerHTML = "";
+
+  const first = document.createElement("option");
+  first.value = "";
+  first.textContent = "Choose a barber";
+  staffSelect.append(first);
+
+  for (const person of data) {
+    const option = document.createElement("option");
+    option.value = person.id;
+    option.textContent = `${person.name} (${person.specialty})`;
+    staffSelect.append(option);
+  }
+}
+
+loadStaff();
