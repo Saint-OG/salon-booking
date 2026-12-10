@@ -43,7 +43,11 @@ form.addEventListener("submit", async function (event) {
 
 if (error) {
   console.log(error);
+  if (error.code === "23505") {
+  alert("Sorry, that barber is already booked at that time. Please pick another time or barber.");
+} else {
   alert("Sorry, we couldn't save your booking. Please try again.");
+}
   submitButton.disabled = false;
   submitButton.textContent = "Book now";
 return;
