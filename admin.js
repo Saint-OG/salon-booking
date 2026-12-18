@@ -29,13 +29,13 @@ loginForm.addEventListener("submit", async function (event) {
     
 });
 
-async function loadBookings() {
+async function loadBookings() { 
   const list = document.getElementById("bookings-list");
   list.textContent = "Loading...";
 
   const { data, error } = await supabaseClient
     .from("bookings")
-    .select("*")
+    .select("*, staff(name)")
     .order("booking_date", { ascending: true });
 
   if (error) {
@@ -64,7 +64,10 @@ const status = document.createElement("span");
 status.textContent = booking.status;
 status.className = "status " + booking.status;
 
-item.append(info, details, status);
+const barber = document.createElement("p");
+barber.textContent = `Barber: ${booking.staff ? booking.staff.name : "Not assigned"}`;
+
+item.append(info, details, status, barber);
 
   if (booking.status === "pending") {
     const confirmBtn = document.createElement("button");
