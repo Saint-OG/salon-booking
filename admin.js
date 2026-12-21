@@ -26,6 +26,7 @@ loginForm.addEventListener("submit", async function (event) {
     loginForm.hidden = true;
     document.getElementById("dashboard").hidden = false;
     loadBookings();
+    loadStaffFilter();
     
 });
 
@@ -99,6 +100,39 @@ item.append(info, details, status, barber);
 
   list.append(item);
 
+  }
+}
+
+async function loadStaffFilter() {
+  const staffSelect = document.getElementById("staff-filter");
+
+  const { data, error } = await supabaseClient
+    .from("staff")
+    .select("id, name, specialty")
+    .order("name");
+
+  if (error) {
+  console.log(error);
+  staffSelect.innerHTML = "";
+  const option = document.createElement("option");
+  option.value = "";
+  option.textContent = "Could not load barbers";
+  staffSelect.append(option);
+  return;
+}
+
+  staffSelect.innerHTML = "";
+
+  const first = document.createElement("option");
+  first.value = "";
+  first.textContent = "Choose a barber";
+  staffSelect.append(first);
+
+  for (const person of data) {
+    const option = document.createElement("option");
+    option.value = person.id;
+    option.textContent = `${person.name} (${person.specialty})`;
+    staffSelect.append(option);
   }
 }
 
