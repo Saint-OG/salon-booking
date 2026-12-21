@@ -34,10 +34,18 @@ async function loadBookings() {
   const list = document.getElementById("bookings-list");
   list.textContent = "Loading...";
 
-  const { data, error } = await supabaseClient
-    .from("bookings")
-    .select("*, staff(name)")
-    .order("booking_date", { ascending: true });
+  const staffFilter = document.getElementById("staff-filter").value;
+
+let query = supabaseClient
+  .from("bookings")
+  .select("*, staff(name)")
+  .order("booking_date", { ascending: true });
+
+if (staffFilter) {
+  query = query.eq("staff_id", staffFilter);
+}
+
+const { data, error } = await query;
 
   if (error) {
     list.textContent = "Could not load bookings: " + error.message;
@@ -154,3 +162,5 @@ document.getElementById("logout-button").addEventListener("click", async functio
   await supabaseClient.auth.signOut();
   location.reload();
 });
+
+document.getElementById("staff-filter").addEventListener("change", loadBookings);
