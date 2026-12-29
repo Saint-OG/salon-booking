@@ -1,8 +1,3 @@
-const SUPABASE_URL = "https://fitcyaacuinxyawnsnpx.supabase.co";
-const SUPABASE_KEY = "sb_publishable_222iafmx0OAqgH7aWVHOFw_duT1BIt2";
-
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
 const loginForm = document.getElementById("login-form");
 const loginMessage = document.getElementById("login-message");
 
@@ -133,7 +128,7 @@ async function loadStaffFilter() {
 
   const first = document.createElement("option");
   first.value = "";
-  first.textContent = "Choose a barber";
+  first.textContent = "All barbers";
   staffSelect.append(first);
 
   for (const person of data) {
