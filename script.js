@@ -12,6 +12,7 @@ form.addEventListener("submit", async function (event) {
   const phone = document.getElementById("phone").value;
   const service = document.getElementById("service").value;
   const date = document.getElementById("date").value;
+
   const time = document.getElementById("time").value;
   const staffId = document.getElementById("staff").value;
     
@@ -100,4 +101,38 @@ async function loadStaff() {
   }
 }
 
+async function loadServices() {
+  const servicesSelect = document.getElementById("service");
+
+  const { data, error } = await supabaseClient
+    .from("services")
+    .select("id, name, price")
+    .order("id");
+
+  if (error) {
+    console.log(error)
+    servicesSelect.innerHTML = "";
+    const option = document.createElement("option");
+    option.value = "";
+    option.textContent = "Could not load services";
+    servicesSelect.append(option);
+    return;
+  }
+
+  servicesSelect.innerHTML = "";
+
+  const first = document.createElement("option");
+  first.value = "";
+  first.textContent = "Choose a service";
+  servicesSelect.append(first);
+
+  for (const service of data) {
+    const option = document.createElement("option");
+    option.value = service.name;
+    option.textContent = `${service.name}  (₦${service.price})`;
+    servicesSelect.append(option);
+  }
+}
+
 loadStaff();
+loadServices(); 
